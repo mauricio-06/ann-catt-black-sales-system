@@ -188,10 +188,10 @@ router.get('/dashboard', (req, res) => {
       COALESCE(SUM(total),0)   AS facturado,
       COALESCE(SUM(cobrado),0) AS cobrado,
       COALESCE(SUM(total-cobrado),0) AS pendiente,
-      SUM(CASE WHEN estado_pago='Vencido'   THEN 1 ELSE 0 END) AS vencidos,
-      SUM(CASE WHEN estado_pago='Pendiente' THEN 1 ELSE 0 END) AS pendientes_count,
-      SUM(CASE WHEN estado_pago='Pagado'    THEN 1 ELSE 0 END) AS pagados_count,
-      SUM(cantidad) AS total_piezas
+      COALESCE(SUM(CASE WHEN estado_pago='Vencido'   THEN 1 ELSE 0 END),0) AS vencidos,
+      COALESCE(SUM(CASE WHEN estado_pago='Pendiente' THEN 1 ELSE 0 END),0) AS pendientes_count,
+      COALESCE(SUM(CASE WHEN estado_pago='Pagado'    THEN 1 ELSE 0 END),0) AS pagados_count,
+      COALESCE(SUM(cantidad),0) AS total_piezas
     FROM ventas`).get();
   const por_producto = db.prepare(`
     SELECT p.id,p.nombre,p.emoji,p.categoria,p.precio,p.stock,
