@@ -1,4 +1,4 @@
-# ☠ OBSCVRA — Sistema de Ventas Gótico Dark v2.0
+# ☠ Ann Catt Black — Sistema de Ventas Gótico Dark v2.0
 
 Sistema **full-stack completo** con autenticación JWT, roles de usuario, control de acceso por rol, y seguimiento de ventas y pagos para productos góticos y de decoración oscura.
 
