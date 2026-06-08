@@ -105,7 +105,7 @@ function applyTheme(t) {
   document.documentElement.setAttribute('data-theme', t);
   localStorage.setItem('obscvra_theme', t);
   document.querySelectorAll('.theme-toggle').forEach(btn => {
-    btn.textContent = t === 'light' ? '🌙' : '☀';
+    btn.innerHTML = t === 'light' ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
     btn.title = t === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro';
   });
 }
@@ -177,7 +177,7 @@ async function refreshBadges() {
 // ═══════════════════════════════════════════════════════
 //  ROUTER
 // ═══════════════════════════════════════════════════════
-const PAGE_TITLES = {overview:'⛧ Altar Mayor',detalle:'✦ Detalle',ventas:'🕯 Ventas',cobros:'🩸 Cobros',productos:'🔮 Grimorio',reporte:'📜 Resumen',usuarios:'👥 Usuarios',perfil:'🔑 Mi Perfil'};
+const PAGE_TITLES = {overview:'<i class="fa-solid fa-gauge-high"></i> Altar Mayor',detalle:'<i class="fa-solid fa-circle-info"></i> Detalle',ventas:'<i class="fa-solid fa-cart-shopping"></i> Ventas',cobros:'<i class="fa-solid fa-hand-holding-dollar"></i> Cobros',productos:'<i class="fa-solid fa-book-skull"></i> Grimorio',reporte:'<i class="fa-solid fa-scroll"></i> Resumen',usuarios:'<i class="fa-solid fa-users"></i> Usuarios',perfil:'<i class="fa-solid fa-key"></i> Mi Perfil'};
 const NAV_VIEWS   = ['overview','ventas','cobros','productos','reporte','usuarios'];
 
 function goto(v) {
@@ -185,14 +185,14 @@ function goto(v) {
   document.querySelectorAll('.nav-item').forEach((el,i) => el.classList.toggle('active', NAV_VIEWS[i]===v));
   document.querySelectorAll('.view').forEach(x => x.classList.remove('active'));
   document.getElementById('view-'+v)?.classList.add('active');
-  document.getElementById('pageH').textContent = PAGE_TITLES[v]||v;
+  document.getElementById('pageH').innerHTML = PAGE_TITLES[v]||v;
 
   const cta = document.getElementById('mainCTA');
   cta.style.display = (CURRENT_USER?.rol==='lector') ? 'none' : '';
-  if(v==='cobros')   { cta.textContent='✦ Registrar Cobro'; cta.onclick=openCobroModal; }
-  else if(v==='productos'){ cta.textContent='✦ Nuevo Producto'; cta.onclick=openProdModal; }
-  else if(v==='usuarios') { cta.textContent='✦ Nuevo Usuario'; cta.onclick=openUserModal; }
-  else { cta.textContent='✦ Nueva Venta'; cta.onclick=openSaleModal; }
+  if(v==='cobros')   { cta.innerHTML='<i class="fa-solid fa-plus"></i> Registrar Cobro'; cta.onclick=openCobroModal; }
+  else if(v==='productos'){ cta.innerHTML='<i class="fa-solid fa-plus"></i> Nuevo Producto'; cta.onclick=openProdModal; }
+  else if(v==='usuarios') { cta.innerHTML='<i class="fa-solid fa-plus"></i> Nuevo Usuario'; cta.onclick=openUserModal; }
+  else { cta.innerHTML='<i class="fa-solid fa-plus"></i> Nueva Venta'; cta.onclick=openSaleModal; }
 
   if(v==='overview')  renderOverview();
   if(v==='ventas')    { vPage=1; renderVentas(); }
@@ -241,7 +241,7 @@ async function renderOverview() {
       scard('Total Facturado',mxn(k.facturado),'gold',`<span class="chip chip-up">↑ ${k.total_ventas} ventas</span>`)+
       scard('Total Cobrado',mxn(k.cobrado),'violet',`<span class="chip chip-up">${rate}% cobrado</span>`)+
       scard('Por Cobrar',mxn(k.pendiente),'crimson',`<span class="chip chip-neu">${k.pendientes_count} pendientes</span>`)+
-      scard('Ventas Vencidas',k.vencidos,'bone',`<span class="chip chip-dn">☠ atención</span>`);
+      scard('Ventas Vencidas',k.vencidos,'bone',`<span class="chip chip-dn"><i class="fa-solid fa-triangle-exclamation"></i> atención</span>`);
 
     allProducts = d.por_producto;
     document.getElementById('prodGrid').innerHTML = allProducts.map(p=>{
@@ -263,7 +263,7 @@ async function renderOverview() {
           <span class="prog-txt">${r}% cobrado</span>
         </div>
       </div>`;
-    }).join('') || `<div style="grid-column:1/-1"><div class="empty-st"><div class="empty-glyph">🔮</div><div class="empty-txt">No hay productos en el grimorio</div></div></div>`;
+    }).join('') || `<div style="grid-column:1/-1"><div class="empty-st"><div class="empty-glyph"><i class="fa-solid fa-book-skull"></i></div><div class="empty-txt">No hay productos en el grimorio</div></div></div>`;
   } catch(e){ toast(e.message,'err'); }
 }
 
@@ -306,7 +306,7 @@ async function showDetail(pid) {
           <div style="margin-top:14px;"><div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:rgba(155,111,212,.45);margin-bottom:6px;">INGRESOS MENSUALES</div>
           <div class="mini-ch">${bars}</div><div class="mlabels">${lbls}</div></div>
         </div>
-        ${CURRENT_USER?.rol!=='lector'?`<button class="btn btn-crimson" style="width:100%;" onclick="openSaleModalForProd('${p.id}')">🕯 Registrar Venta</button>`:''}
+        ${CURRENT_USER?.rol!=='lector'?`<button class="btn btn-crimson" style="width:100%;" onclick="openSaleModalForProd('${p.id}')"><i class="fa-solid fa-cart-shopping"></i> Registrar Venta</button>`:''}
       </div>
       <div>
         <div class="sec-h"><div><div class="sec-title">${p.emoji} Historial</div><div class="sec-sub">${p.nombre}</div></div></div>
@@ -351,7 +351,7 @@ async function renderVentas() {
       <td>${mxn(s.precio_unit)}</td>
       <td><span class="tamount">${mxn(s.total)}</span></td>
       <td class="tmono">${s.fecha_venta}</td>
-      <td>${sbadge(s.estado_pago)}${s.es_plan?` <span class="sbadge sb-vendedor" title="Venta a pagos">💳 Plan</span>`:''}</td>
+      <td>${sbadge(s.estado_pago)}${s.es_plan?` <span class="sbadge sb-vendedor" title="Venta a pagos"><i class="fa-solid fa-credit-card"></i> Plan</span>`:''}</td>
       <td>
         <span class="tamount ${amtCls(s.estado_pago)}">${mxn(s.cobrado)}</span>
         ${planProgress(s)}
@@ -359,11 +359,11 @@ async function renderVentas() {
       <td class="tmono" style="font-size:11px">${s.canal||'—'}</td>
       <td style="font-size:11px">${s.vendedor_nombre||'—'}</td>
       <td><div class="act-btns">
-        ${canWrite&&s.estado_pago!=='Cancelado'?`<button class="iBtn" onclick="openPlan('${s.id}')" title="Abonos / plan de pagos">💰</button>`:''}
-        ${canWrite?`<button class="iBtn" onclick="editSale('${s.id}')" title="Editar">✎</button>`:''}
-        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('venta','${s.id}','${s.cliente}')" title="Eliminar">✕</button>`:''}
+        ${canWrite&&s.estado_pago!=='Cancelado'?`<button class="iBtn" onclick="openPlan('${s.id}')" title="Abonos / plan de pagos"><i class="fa-solid fa-coins"></i></button>`:''}
+        ${canWrite?`<button class="iBtn" onclick="editSale('${s.id}')" title="Editar"><i class="fa-solid fa-pen"></i></button>`:''}
+        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('venta','${s.id}','${s.cliente}')" title="Eliminar"><i class="fa-solid fa-xmark"></i></button>`:''}
       </div></td>
-    </tr>`).join(''):emptyRow(12,'🕯','Ninguna venta con esos filtros');
+    </tr>`).join(''):emptyRow(12,'<i class="fa-solid fa-cart-shopping"></i>','Ninguna venta con esos filtros');
     renderPag('vPaging',vPage,data.length,n=>{vPage=n;renderVentas();});
   } catch(e){ toast(e.message,'err'); }
 }
@@ -384,7 +384,7 @@ async function renderCobros() {
       scard('Cobros',data.length,'violet','registros')+
       scard('Total Cobrado',mxn(data.reduce((s,x)=>s+x.monto,0)),'violet','suma')+
       scard('Pendiente',mxn(data.reduce((s,x)=>s+Math.max(0,x.pendiente),0)),'gold','por cobrar')+
-      scard('Vencidos',data.filter(x=>x.estado==='Vencido').length,'crimson','☠ urgente');
+      scard('Vencidos',data.filter(x=>x.estado==='Vencido').length,'crimson','<i class="fa-solid fa-triangle-exclamation"></i> urgente');
     document.getElementById('nbC').textContent=data.length;
     const pages=Math.max(1,Math.ceil(data.length/PG)); if(cPage>pages) cPage=pages;
     const sl=data.slice((cPage-1)*PG,cPage*PG);
@@ -401,9 +401,9 @@ async function renderCobros() {
       <td>${sbadge(c.estado)}</td>
       <td style="font-size:11px">${c.registrado_nombre||'—'}</td>
       <td><div class="act-btns">
-        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('cobro','${c.id}','cobro ${c.id}')" title="Eliminar">✕</button>`:''}
+        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('cobro','${c.id}','cobro ${c.id}')" title="Eliminar"><i class="fa-solid fa-xmark"></i></button>`:''}
       </div></td>
-    </tr>`).join(''):emptyRow(12,'🩸','Ningún cobro con esos filtros');
+    </tr>`).join(''):emptyRow(12,'<i class="fa-solid fa-hand-holding-dollar"></i>','Ningún cobro con esos filtros');
     renderPag('cPaging',cPage,data.length,n=>{cPage=n;renderCobros();});
   } catch(e){ toast(e.message,'err'); }
 }
@@ -427,10 +427,10 @@ async function renderProdTbl() {
       <td><span class="tamount paid">${mxn(p.cobrado)}</span></td>
       <td><span class="tamount ${(p.pendiente||0)>0?'pend':'paid'}">${mxn(p.pendiente)}</span></td>
       <td><div class="act-btns">
-        ${canWrite?`<button class="iBtn" onclick="editProd('${p.id}')">✎</button>`:''}
-        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('producto','${p.id}','${p.nombre}')">✕</button>`:''}
+        ${canWrite?`<button class="iBtn" onclick="editProd('${p.id}')"><i class="fa-solid fa-pen"></i></button>`:''}
+        ${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="confirmDelete('producto','${p.id}','${p.nombre}')"><i class="fa-solid fa-xmark"></i></button>`:''}
       </div></td>
-    </tr>`).join(''):emptyRow(9,'🔮','El grimorio está vacío');
+    </tr>`).join(''):emptyRow(9,'<i class="fa-solid fa-book-skull"></i>','El grimorio está vacío');
   } catch(e){ toast(e.message,'err'); }
 }
 
@@ -496,8 +496,8 @@ async function renderUsers() {
       <td class="tmono" style="font-size:11px">${u.creado_en?.slice(0,10)||'—'}</td>
       <td class="tmono" style="font-size:11px">${u.ultimo_acceso?.slice(0,16)||'Nunca'}</td>
       <td><div class="act-btns">
-        <button class="iBtn" onclick="editUser(${u.id})" title="Editar">✎</button>
-        ${u.id!==CURRENT_USER?.id?`<button class="iBtn del" onclick="confirmDelete('usuario',${u.id},'${u.nombre}')" title="Eliminar">✕</button>`:''}
+        <button class="iBtn" onclick="editUser(${u.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+        ${u.id!==CURRENT_USER?.id?`<button class="iBtn del" onclick="confirmDelete('usuario',${u.id},'${u.nombre}')" title="Eliminar"><i class="fa-solid fa-xmark"></i></button>`:''}
       </div></td>
     </tr>`).join('');
   } catch(e){ toast(e.message,'err'); }
@@ -507,7 +507,7 @@ async function renderUsers() {
 let userEditId=null;
 function openUserModal(){
   userEditId=null;
-  document.getElementById('umTitle').textContent='👤 Nuevo Usuario';
+  document.getElementById('umTitle').innerHTML='<i class="fa-solid fa-user-plus"></i> Nuevo Usuario';
   document.getElementById('ueId').value='';
   document.getElementById('uNom').value='';
   document.getElementById('uEmail').value='';
@@ -522,7 +522,7 @@ async function editUser(id){
     const users=await apiGet('/usuarios');
     const u=users.find(x=>x.id===id);
     userEditId=id;
-    document.getElementById('umTitle').textContent='✎ Editar Usuario';
+    document.getElementById('umTitle').innerHTML='<i class="fa-solid fa-pen"></i> Editar Usuario';
     document.getElementById('ueId').value=u.id;
     document.getElementById('uNom').value=u.nombre;
     document.getElementById('uEmail').value=u.email;
@@ -551,7 +551,7 @@ async function saveUser(){
     toast(userEditId?'Usuario actualizado en el covén':'Nuevo miembro invocado al covén');
     renderUsers();
   } catch(e){ toast(e.message,'err'); }
-  finally { btn.disabled=false; btn.innerHTML='⛧ Guardar'; }
+  finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Guardar'; }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -591,7 +591,7 @@ async function changePassword(){
 let sEditId=null;
 async function openSaleModal(){
   sEditId=null;
-  document.getElementById('smTitle').textContent='✦ Nueva Venta';
+  document.getElementById('smTitle').innerHTML='<i class="fa-solid fa-plus"></i> Nueva Venta';
   document.getElementById('smSub').textContent='Conjura una nueva venta';
   await refreshProdSel2();
   ['sClnt','sContact','sNotas'].forEach(id=>document.getElementById(id).value='');
@@ -623,7 +623,7 @@ async function editSale(id){
   sEditId=id; await refreshProdSel2();
   try {
     const v=await apiGet(`/ventas/${id}`);
-    document.getElementById('smTitle').textContent='✎ Editar Venta';
+    document.getElementById('smTitle').innerHTML='<i class="fa-solid fa-pen"></i> Editar Venta';
     document.getElementById('smSub').textContent='Folio: '+id;
     document.getElementById('seId').value=v.id;
     document.getElementById('sProd').value=v.producto_id;
@@ -674,7 +674,7 @@ async function saveSale(){
     if(curView==='ventas') renderVentas();
     if(curView==='overview') renderOverview();
   } catch(e){ toast(e.message,'err'); }
-  finally { btn.disabled=false; btn.innerHTML='⚰ Guardar Venta'; }
+  finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Guardar Venta'; }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -711,7 +711,7 @@ async function savePayment(){
     if(curView==='ventas') renderVentas();
     if(curView==='overview') renderOverview();
   } catch(e){ toast(e.message,'err'); }
-  finally { btn.disabled=false; btn.innerHTML='⛧ Registrar Cobro'; }
+  finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Registrar Cobro'; }
 }
 
 // ═══════════════════════════════════════════════════════
@@ -747,8 +747,8 @@ async function renderPlan(){
         <td><span class="tamount paid">${mxn(c.monto)}</span></td>
         <td style="font-size:12px">${c.metodo||'—'}</td>
         <td class="tmono" style="font-size:11px">${c.referencia||'—'}</td>
-        <td>${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="delAbono('${c.id}')" title="Eliminar abono">✕</button>`:''}</td>
-      </tr>`).join(''):emptyRow(6,'💸','Aún sin abonos registrados');
+        <td>${CURRENT_USER?.rol==='admin'?`<button class="iBtn del" onclick="delAbono('${c.id}')" title="Eliminar abono"><i class="fa-solid fa-xmark"></i></button>`:''}</td>
+      </tr>`).join(''):emptyRow(6,'<i class="fa-solid fa-coins"></i>','Aún sin abonos registrados');
     document.getElementById('planBody').innerHTML=`
       <div class="detail-card" style="box-shadow:none;margin-bottom:16px;">
         <div class="dstat"><span class="dstat-lbl">Total de la venta</span><span class="dstat-val">${mxn(v.total)}</span></div>
@@ -772,9 +772,9 @@ async function renderPlan(){
             </select>
           </div>
           <div class="fg"><label>Referencia</label><input class="fi2" id="abRef" placeholder="opcional"></div>
-          <div class="fg full"><button class="btn btn-violet" id="abSave" onclick="registerAbono()" style="width:100%;justify-content:center;">＋ Agregar abono</button></div>
+          <div class="fg full"><button class="btn btn-violet" id="abSave" onclick="registerAbono()" style="width:100%;justify-content:center;"><i class="fa-solid fa-plus"></i> Agregar abono</button></div>
         </div>`
-      :liquidado?`<div class="sbadge sb-paid" style="font-size:.82rem;padding:7px 14px;">✓ Liquidado por completo</div>`:''}
+      :liquidado?`<div class="sbadge sb-paid" style="font-size:.82rem;padding:7px 14px;"><i class="fa-solid fa-check"></i> Liquidado por completo</div>`:''}
       <div class="sec-title" style="font-size:.95rem;margin:18px 0 10px;">Historial de abonos</div>
       <div class="tbl-wrap" style="box-shadow:none;">
         <table style="min-width:0">
@@ -807,7 +807,7 @@ async function registerAbono(){
     if(curView==='overview') renderOverview();
   }catch(e){
     toast(e.message,'err');
-    if(btn){ btn.disabled=false; btn.innerHTML='＋ Agregar abono'; }
+    if(btn){ btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-plus"></i> Agregar abono'; }
   }
 }
 async function delAbono(id){
@@ -826,11 +826,11 @@ async function delAbono(id){
 //  MODAL PRODUCTO
 // ═══════════════════════════════════════════════════════
 let pEditId=null;
-function openProdModal(){ pEditId=null; document.getElementById('pmTitle').textContent='🔮 Nuevo Producto'; document.getElementById('peId').value=''; ['pNom','pSku','pDesc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pPrecio').value=''; document.getElementById('pCat').value='Accesorios'; document.getElementById('pEmoji').value='💀'; document.getElementById('pStock').value='0'; document.getElementById('prodModal').classList.add('open'); }
+function openProdModal(){ pEditId=null; document.getElementById('pmTitle').innerHTML='<i class="fa-solid fa-book-skull"></i> Nuevo Producto'; document.getElementById('peId').value=''; ['pNom','pSku','pDesc'].forEach(id=>document.getElementById(id).value=''); document.getElementById('pPrecio').value=''; document.getElementById('pCat').value='Accesorios'; document.getElementById('pEmoji').value='💀'; document.getElementById('pStock').value='0'; document.getElementById('prodModal').classList.add('open'); }
 async function editProd(id){
   try {
     const p=await apiGet(`/productos/${id}`); pEditId=id;
-    document.getElementById('pmTitle').textContent='✎ Editar Producto';
+    document.getElementById('pmTitle').innerHTML='<i class="fa-solid fa-pen"></i> Editar Producto';
     document.getElementById('peId').value=p.id;
     document.getElementById('pNom').value=p.nombre;
     document.getElementById('pPrecio').value=p.precio;
@@ -856,7 +856,7 @@ async function saveProd(){
     if(curView==='productos') renderProdTbl();
     if(curView==='overview') renderOverview();
   } catch(e){ toast(e.message,'err'); }
-  finally { btn.disabled=false; btn.innerHTML='⛧ Guardar'; }
+  finally { btn.disabled=false; btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Guardar'; }
 }
 
 // ═══════════════════════════════════════════════════════

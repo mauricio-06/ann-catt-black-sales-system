@@ -1,9 +1,8 @@
 # ── Configuración de despliegue para Fly.io ────────────────────────
-# Cambia "app" por un nombre único (lo defines al correr `fly launch`).
-app = "ann-catt-black"
+app = "ann-catt-black-sales-system"
 
-# Región: Querétaro, México (la más cercana). Alternativas: 'mia', 'dfw'.
-primary_region = "qro"
+# Región donde ya vive el volumen y la máquina (Dallas).
+primary_region = "dfw"
 
 [build]
   # Usa el Dockerfile de este repo.

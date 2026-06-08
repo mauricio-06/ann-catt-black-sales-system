@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="/css/styles.css">
 <script>
   // Aplica el tema guardado antes de pintar (evita parpadeo)
@@ -19,7 +20,7 @@
      PANTALLA DE LOGIN
      ═══════════════════════════════════════════════════ -->
 <div id="loginScreen" class="login-screen">
-  <button class="theme-toggle fixed" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">☀</button>
+  <button class="theme-toggle fixed" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"><i class="fa-solid fa-sun"></i></button>
   <div class="login-bg-fx"></div>
   <div class="login-box">
     <div class="login-skull">💀</div>
@@ -35,7 +36,7 @@
         <label>Contraseña</label>
         <div style="position:relative">
           <input type="password" id="lPass" class="linput" placeholder="••••••••" autocomplete="current-password" required>
-          <button type="button" class="eye-btn" onclick="togglePass()">👁</button>
+          <button type="button" class="eye-btn" onclick="togglePass()"><i class="fa-solid fa-eye"></i></button>
         </div>
       </div>
       <div class="login-error" id="loginError"></div>
@@ -61,13 +62,13 @@
     </div>
     <div class="nav">
       <div class="nav-sect">&#x2767; Navegación</div>
-      <div class="nav-item active" data-view="overview"><span class="ni">⛧</span> Altar Mayor</div>
-      <div class="nav-item" data-view="ventas"><span class="ni">🕯</span> Ventas <span class="nav-badge" id="nbV">…</span></div>
-      <div class="nav-item" data-view="cobros"><span class="ni">🩸</span> Cobros <span class="nav-badge" id="nbC">…</span></div>
+      <div class="nav-item active" data-view="overview"><span class="ni"><i class="fa-solid fa-gauge-high"></i></span> Altar Mayor</div>
+      <div class="nav-item" data-view="ventas"><span class="ni"><i class="fa-solid fa-cart-shopping"></i></span> Ventas <span class="nav-badge" id="nbV">…</span></div>
+      <div class="nav-item" data-view="cobros"><span class="ni"><i class="fa-solid fa-hand-holding-dollar"></i></span> Cobros <span class="nav-badge" id="nbC">…</span></div>
       <div class="nav-sect">&#x2767; Grimorio</div>
-      <div class="nav-item" data-view="productos"><span class="ni">🔮</span> Productos <span class="nav-badge" id="nbP">…</span></div>
-      <div class="nav-item" data-view="reporte"><span class="ni">📜</span> Resumen</div>
-      <div class="nav-item admin-only" data-view="usuarios"><span class="ni">👥</span> Usuarios</div>
+      <div class="nav-item" data-view="productos"><span class="ni"><i class="fa-solid fa-book-skull"></i></span> Productos <span class="nav-badge" id="nbP">…</span></div>
+      <div class="nav-item" data-view="reporte"><span class="ni"><i class="fa-solid fa-scroll"></i></span> Resumen</div>
+      <div class="nav-item admin-only" data-view="usuarios"><span class="ni"><i class="fa-solid fa-users"></i></span> Usuarios</div>
     </div>
     <div class="sidebar-footer">
       <div class="user-info-card" id="userInfoCard">
@@ -76,7 +77,7 @@
           <div class="user-name" id="userName">…</div>
           <div class="user-role" id="userRoleBadge">…</div>
         </div>
-        <button class="logout-btn" onclick="doLogout()" title="Cerrar sesión">⏻</button>
+        <button class="logout-btn" onclick="doLogout()" title="Cerrar sesión"><i class="fa-solid fa-power-off"></i></button>
       </div>
     </div>
   </nav>
@@ -85,13 +86,13 @@
   <div class="main">
     <div class="topbar">
       <div class="topbar-left">
-        <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="Abrir menú">☰</button>
-        <div class="page-h" id="pageH">⛧ Altar Mayor</div>
+        <button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+        <div class="page-h" id="pageH"><i class="fa-solid fa-gauge-high"></i> Altar Mayor</div>
       </div>
       <div class="topbar-right">
-        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema">☀</button>
-        <button class="btn btn-ghost write-only" onclick="exportCSV()">☽ Exportar CSV</button>
-        <button class="btn btn-crimson write-only" id="mainCTA">✦ Nueva Venta</button>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"><i class="fa-solid fa-sun"></i></button>
+        <button class="btn btn-ghost write-only" onclick="exportCSV()"><i class="fa-solid fa-file-csv"></i> Exportar CSV</button>
+        <button class="btn btn-crimson write-only" id="mainCTA"><i class="fa-solid fa-plus"></i> Nueva Venta</button>
       </div>
     </div>
 
@@ -104,7 +105,7 @@
           <div class="stat-card c-crimson skeleton"></div><div class="stat-card c-bone skeleton"></div>
         </div>
         <div class="sec-h">
-          <div><div class="sec-title">⛧ Productos en Venta</div><div class="sec-sub">Haz clic en un producto para ver su historial</div></div>
+          <div><div class="sec-title"><i class="fa-solid fa-store"></i> Productos en Venta</div><div class="sec-sub">Haz clic en un producto para ver su historial</div></div>
           <button class="btn btn-ghost btn-sm" onclick="goto('productos')">Ver grimorio →</button>
         </div>
         <div class="divider"></div>
@@ -121,7 +122,7 @@
       <div id="view-ventas" class="view">
         <div class="stat-row" id="ventasStats"></div>
         <div class="filter-bar">
-          <input class="fi wide" type="text" id="vQ" placeholder="🔍  Buscar folio, cliente, producto…" oninput="debounce(renderVentas,380)()">
+          <span class="fi-search wide"><i class="fa-solid fa-magnifying-glass"></i><input class="fi" type="text" id="vQ" placeholder="Buscar folio, cliente, producto…" oninput="debounce(renderVentas,380)()"></span>
           <select class="fi" id="vProd" onchange="renderVentas()"><option value="">Todos los productos</option></select>
           <select class="fi" id="vEst" onchange="renderVentas()">
             <option value="">Todos los estados</option>
@@ -138,7 +139,7 @@
         <div class="tbl-wrap">
           <table><thead><tr>
             <th>Folio</th><th>Producto</th><th>Cliente</th><th>Pzas</th><th>Precio Unit.</th>
-            <th>Total</th><th>Fecha</th><th>Estado Pago</th><th>Cobrado</th><th>Canal</th><th>Vendedor</th><th>✦</th>
+            <th>Total</th><th>Fecha</th><th>Estado Pago</th><th>Cobrado</th><th>Canal</th><th>Vendedor</th><th><i class="fa-solid fa-gear"></i></th>
           </tr></thead><tbody id="ventasTbl"><tr><td colspan="12" class="loading-row">Invocando ventas…</td></tr></tbody></table>
         </div>
         <div class="paging" id="vPaging"></div>
@@ -148,19 +149,19 @@
       <div id="view-cobros" class="view">
         <div class="stat-row" id="cobrosStats"></div>
         <div class="filter-bar">
-          <input class="fi wide" type="text" id="cQ" placeholder="🔍  Buscar referencia, cliente…" oninput="debounce(renderCobros,380)()">
+          <span class="fi-search wide"><i class="fa-solid fa-magnifying-glass"></i><input class="fi" type="text" id="cQ" placeholder="Buscar referencia, cliente…" oninput="debounce(renderCobros,380)()"></span>
           <select class="fi" id="cProd" onchange="renderCobros()"><option value="">Todos los productos</option></select>
           <select class="fi" id="cEst" onchange="renderCobros()">
             <option value="">Todos los estados</option>
             <option>Pagado</option><option>Pendiente</option><option>Vencido</option><option>Cancelado</option>
           </select>
-          <button class="btn btn-violet btn-sm write-only" onclick="openCobroModal()">✦ Registrar Cobro</button>
+          <button class="btn btn-violet btn-sm write-only" onclick="openCobroModal()"><i class="fa-solid fa-plus"></i> Registrar Cobro</button>
         </div>
         <div class="tbl-wrap">
           <table><thead><tr>
             <th>Referencia</th><th>Folio</th><th>Producto</th><th>Cliente</th>
             <th>Total Venta</th><th>Cobrado</th><th>Pendiente</th>
-            <th>Fecha</th><th>Método</th><th>Estado</th><th>Registró</th><th>✦</th>
+            <th>Fecha</th><th>Método</th><th>Estado</th><th>Registró</th><th><i class="fa-solid fa-gear"></i></th>
           </tr></thead><tbody id="cobrosTbl"><tr><td colspan="12" class="loading-row">Invocando cobros…</td></tr></tbody></table>
         </div>
         <div class="paging" id="cPaging"></div>
@@ -169,14 +170,14 @@
       <!-- PRODUCTOS -->
       <div id="view-productos" class="view">
         <div class="sec-h" style="margin-bottom:16px;">
-          <div class="sec-title">🔮 Grimorio de Productos</div>
-          <button class="btn btn-violet write-only" onclick="openProdModal()">✦ Nuevo Producto</button>
+          <div class="sec-title"><i class="fa-solid fa-book-skull"></i> Grimorio de Productos</div>
+          <button class="btn btn-violet write-only" onclick="openProdModal()"><i class="fa-solid fa-plus"></i> Nuevo Producto</button>
         </div>
         <div class="divider"></div>
         <div class="tbl-wrap">
           <table><thead><tr>
             <th>Producto</th><th>Categoría</th><th>Precio Base</th><th>Stock</th>
-            <th>Ventas</th><th>Facturado</th><th>Cobrado</th><th>Pendiente</th><th>✦</th>
+            <th>Ventas</th><th>Facturado</th><th>Cobrado</th><th>Pendiente</th><th><i class="fa-solid fa-gear"></i></th>
           </tr></thead><tbody id="prodTbl"><tr><td colspan="9" class="loading-row">Cargando grimorio…</td></tr></tbody></table>
         </div>
       </div>
@@ -184,17 +185,17 @@
       <!-- REPORTE -->
       <div id="view-reporte" class="view">
         <div class="stat-row" id="repStats"></div>
-        <div class="sec-title" style="margin-bottom:14px;">⛧ Rendimiento por Producto</div>
+        <div class="sec-title" style="margin-bottom:14px;"><i class="fa-solid fa-chart-line"></i> Rendimiento por Producto</div>
         <div class="divider"></div>
         <div class="rep-grid" id="repCards"></div>
-        <div class="sec-title" style="margin:20px 0 12px;">📜 Resumen Mensual</div>
+        <div class="sec-title" style="margin:20px 0 12px;"><i class="fa-solid fa-scroll"></i> Resumen Mensual</div>
         <div class="divider"></div>
         <div class="tbl-wrap">
           <table><thead><tr>
             <th>Mes</th><th>Ventas</th><th>Facturado</th><th>Cobrado</th><th>Pendiente</th><th>Tasa de Cobro</th>
           </tr></thead><tbody id="repMes"></tbody></table>
         </div>
-        <div class="sec-title" style="margin:20px 0 12px;">📡 Top Canales de Venta</div>
+        <div class="sec-title" style="margin:20px 0 12px;"><i class="fa-solid fa-tower-broadcast"></i> Top Canales de Venta</div>
         <div class="divider"></div>
         <div class="tbl-wrap">
           <table><thead><tr><th>Canal</th><th>Ventas</th><th>Facturado</th><th>Cobrado</th></tr></thead>
@@ -205,13 +206,13 @@
       <!-- USUARIOS (solo admin) -->
       <div id="view-usuarios" class="view">
         <div class="sec-h" style="margin-bottom:16px;">
-          <div><div class="sec-title">👥 Gestión de Usuarios</div><div class="sec-sub">Crea y administra las cuentas del covén</div></div>
-          <button class="btn btn-violet" onclick="openUserModal()">✦ Nuevo Usuario</button>
+          <div><div class="sec-title"><i class="fa-solid fa-users"></i> Gestión de Usuarios</div><div class="sec-sub">Crea y administra las cuentas del covén</div></div>
+          <button class="btn btn-violet" onclick="openUserModal()"><i class="fa-solid fa-plus"></i> Nuevo Usuario</button>
         </div>
         <div class="divider"></div>
         <div class="tbl-wrap">
           <table><thead><tr>
-            <th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Creado</th><th>Último Acceso</th><th>✦</th>
+            <th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Estado</th><th>Creado</th><th>Último Acceso</th><th><i class="fa-solid fa-gear"></i></th>
           </tr></thead><tbody id="userTbl"><tr><td colspan="8" class="loading-row">Cargando usuarios…</td></tr></tbody></table>
         </div>
       </div>
@@ -219,7 +220,7 @@
       <!-- PERFIL / CAMBIAR CONTRASEÑA -->
       <div id="view-perfil" class="view">
         <div class="sec-h" style="margin-bottom:16px;">
-          <div class="sec-title">🔑 Mi Perfil</div>
+          <div class="sec-title"><i class="fa-solid fa-key"></i> Mi Perfil</div>
         </div>
         <div class="divider"></div>
         <div style="max-width:420px">
@@ -231,11 +232,11 @@
             <div class="dstat" style="border-bottom:none"><span class="dstat-lbl">Último acceso</span><span class="dstat-val" id="pAcceso">—</span></div>
           </div>
           <div class="detail-card">
-            <div style="font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--lavender);letter-spacing:1px;margin-bottom:16px;">🔑 CAMBIAR CONTRASEÑA</div>
+            <div style="font-family:'Cinzel',serif;font-size:12px;font-weight:700;color:var(--lavender);letter-spacing:1px;margin-bottom:16px;"><i class="fa-solid fa-key"></i> CAMBIAR CONTRASEÑA</div>
             <div class="fg" style="margin-bottom:12px"><label>Contraseña Actual</label><input class="fi2" type="password" id="ppActual" placeholder="••••••••"></div>
             <div class="fg" style="margin-bottom:12px"><label>Nueva Contraseña</label><input class="fi2" type="password" id="ppNueva" placeholder="Mín. 8 caracteres"></div>
             <div class="fg" style="margin-bottom:18px"><label>Confirmar Nueva</label><input class="fi2" type="password" id="ppConfirm" placeholder="Repetir contraseña"></div>
-            <button class="btn btn-violet" onclick="changePassword()">🔑 Actualizar Contraseña</button>
+            <button class="btn btn-violet" onclick="changePassword()"><i class="fa-solid fa-key"></i> Actualizar Contraseña</button>
           </div>
         </div>
       </div>
@@ -247,7 +248,7 @@
 <!-- ══ MODAL VENTA ══ -->
 <div class="modal-bg" id="saleModal">
   <div class="modal">
-    <div class="modal-title" id="smTitle">✦ Nueva Venta</div>
+    <div class="modal-title" id="smTitle"><i class="fa-solid fa-plus"></i> Nueva Venta</div>
     <div class="modal-sub" id="smSub">Conjura una nueva venta</div>
     <input type="hidden" id="seId">
     <div class="form-grid">
@@ -259,7 +260,7 @@
       <div class="fg full"><label>Total de Venta ($MXN)</label><input class="fi2 fi2-ro" id="sTotal" readonly placeholder="0.00"></div>
       <div class="fg full check-row">
         <input type="checkbox" id="sPlan" onchange="onPlanCh()">
-        <label for="sPlan" style="cursor:pointer;">💳 Venta a pagos (registrar abonos)</label>
+        <label for="sPlan" style="cursor:pointer;"><i class="fa-solid fa-credit-card"></i> Venta a pagos (registrar abonos)</label>
       </div>
       <div class="fg" id="sNumPagosWrap" style="display:none"><label>Nº de pagos acordados</label><input class="fi2" id="sNumPagos" type="number" min="2" value="3"></div>
       <div class="fg"><label>Fecha de Venta</label><input class="fi2" id="sDate" type="date"></div>
@@ -282,7 +283,7 @@
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeMod('saleModal')">Cancelar</button>
-      <button class="btn btn-crimson" id="smSave" onclick="saveSale()">⚰ Guardar Venta</button>
+      <button class="btn btn-crimson" id="smSave" onclick="saveSale()"><i class="fa-solid fa-floppy-disk"></i> Guardar Venta</button>
     </div>
   </div>
 </div>
@@ -290,7 +291,7 @@
 <!-- ══ MODAL COBRO ══ -->
 <div class="modal-bg" id="cobroModal">
   <div class="modal">
-    <div class="modal-title">🩸 Registrar Cobro</div>
+    <div class="modal-title"><i class="fa-solid fa-hand-holding-dollar"></i> Registrar Cobro</div>
     <div class="modal-sub">Actualiza el cobro de una venta</div>
     <div class="form-grid">
       <div class="fg full"><label>Folio de Venta Pendiente</label><select class="fi2" id="cvVenta" onchange="onCobVentaCh()"></select></div>
@@ -310,7 +311,7 @@
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeMod('cobroModal')">Cancelar</button>
-      <button class="btn btn-violet" id="cmSave" onclick="savePayment()">⛧ Registrar Cobro</button>
+      <button class="btn btn-violet" id="cmSave" onclick="savePayment()"><i class="fa-solid fa-floppy-disk"></i> Registrar Cobro</button>
     </div>
   </div>
 </div>
@@ -318,7 +319,7 @@
 <!-- ══ MODAL PLAN DE PAGOS / ABONOS ══ -->
 <div class="modal-bg" id="planModal">
   <div class="modal" style="max-width:620px;">
-    <div class="modal-title">💳 Plan de pagos</div>
+    <div class="modal-title"><i class="fa-solid fa-credit-card"></i> Plan de pagos</div>
     <div class="modal-sub" id="planSub">Avance de abonos de la venta</div>
     <div id="planBody"><div class="loading-row" style="padding:30px">Cargando…</div></div>
     <div class="modal-foot">
@@ -330,7 +331,7 @@
 <!-- ══ MODAL PRODUCTO ══ -->
 <div class="modal-bg" id="prodModal">
   <div class="modal">
-    <div class="modal-title" id="pmTitle">🔮 Nuevo Producto</div>
+    <div class="modal-title" id="pmTitle"><i class="fa-solid fa-book-skull"></i> Nuevo Producto</div>
     <div class="modal-sub">Agrega un producto al grimorio oscuro</div>
     <input type="hidden" id="peId">
     <div class="form-grid">
@@ -350,7 +351,7 @@
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeMod('prodModal')">Cancelar</button>
-      <button class="btn btn-violet" id="pmSave" onclick="saveProd()">⛧ Guardar</button>
+      <button class="btn btn-violet" id="pmSave" onclick="saveProd()"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
     </div>
   </div>
 </div>
@@ -358,7 +359,7 @@
 <!-- ══ MODAL USUARIO ══ -->
 <div class="modal-bg" id="userModal">
   <div class="modal">
-    <div class="modal-title" id="umTitle">👤 Nuevo Usuario</div>
+    <div class="modal-title" id="umTitle"><i class="fa-solid fa-user-plus"></i> Nuevo Usuario</div>
     <div class="modal-sub">Agrega un miembro al covén</div>
     <input type="hidden" id="ueId">
     <div class="form-grid">
@@ -378,7 +379,7 @@
     </div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeMod('userModal')">Cancelar</button>
-      <button class="btn btn-violet" id="umSave" onclick="saveUser()">⛧ Guardar</button>
+      <button class="btn btn-violet" id="umSave" onclick="saveUser()"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
     </div>
   </div>
 </div>
@@ -386,7 +387,7 @@
 <!-- ══ CONFIRM ══ -->
 <div class="modal-bg" id="confirmModal">
   <div class="modal" style="max-width:380px;text-align:center;">
-    <div style="font-size:40px;margin-bottom:12px;">☠</div>
+    <div style="font-size:40px;margin-bottom:12px;color:var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i></div>
     <div class="modal-title" id="confirmTitle">¿Confirmar eliminación?</div>
     <div class="modal-sub" id="confirmMsg">Esta acción no se puede deshacer.</div>
     <div class="modal-foot" style="justify-content:center;">
