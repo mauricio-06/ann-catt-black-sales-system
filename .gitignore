@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Variables de entorno / secretos
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Datos generados / base de datos local
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.sqlite
+data/*.sqlite3
+
+# Salidas de build
+dist/
+build/
+out/
+coverage/
+
+# Cache
+.cache/
+.npm/
+.eslintcache
+.parcel-cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Misceláneos
+*.tgz
+.tmp/
+tmp/

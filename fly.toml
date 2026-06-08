@@ -1,0 +1,32 @@
+# ── Configuración de despliegue para Fly.io ────────────────────────
+# Cambia "app" por un nombre único (lo defines al correr `fly launch`).
+app = "ann-catt-black"
+
+# Región: Querétaro, México (la más cercana). Alternativas: 'mia', 'dfw'.
+primary_region = "qro"
+
+[build]
+  # Usa el Dockerfile de este repo.
+
+[env]
+  NODE_ENV = "production"
+  DB_DIR   = "/data"
+  PORT     = "3000"
+
+# Volumen persistente: aquí vive la base SQLite (sobrevive reinicios/redeploys).
+[mounts]
+  source      = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port        = 3000
+  force_https          = true
+  auto_stop_machines   = "stop"
+  auto_start_machines  = true
+  min_machines_running = 0          # 0 = se duerme sin tráfico (gratis); pon 1 si no quieres cold starts
+  processes            = ["app"]
+
+# Recursos mínimos (entran en el uso gratuito)
+[[vm]]
+  size   = "shared-cpu-1x"
+  memory = "256mb"
