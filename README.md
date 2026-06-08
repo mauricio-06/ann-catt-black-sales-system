@@ -59,31 +59,6 @@ DB_DIR=/ruta/a/carpeta/data
 
 ---
 
-## 🌐 Desplegar gratis en Railway
-
-1. Sube a GitHub:
-```bash
-git init
-git add .
-git commit -m "⛧ OBSCVRA v2 with auth"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/obscvra.git
-git push -u origin main
-```
-
-2. En [railway.app](https://railway.app):
-   - **New Project → Deploy from GitHub repo**
-   - Selecciona tu repositorio
-   - Agrega variables de entorno:
-     ```
-     NODE_ENV=production
-     JWT_SECRET=cambia_esto_por_algo_muy_seguro_123!
-     PORT=3000
-     ```
-   - Railway detecta Node.js y despliega automáticamente ✅
-
----
-
 ## 🔌 API Endpoints
 
 ### Auth (públicos)
@@ -144,7 +119,6 @@ obscvra/
 │       └── app.js
 ├── data/            ← Creada automáticamente
 ├── package.json
-├── railway.toml
 └── .gitignore
 ```
 

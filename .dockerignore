@@ -1,0 +1,28 @@
+# No copiar node_modules del host: better-sqlite3 es nativo y se compila
+# para Linux dentro de la imagen (copiarlo desde macOS rompería la app).
+node_modules
+
+# Base de datos local y artefactos
+data
+*.db
+*.db-shm
+*.db-wal
+
+# Git y metadatos
+.git
+.gitignore
+
+# Entorno / secretos (nunca dentro de la imagen)
+.env
+.env.*
+*.pem
+
+# Logs y temporales
+*.log
+.DS_Store
+.tmp
+tmp
+
+# Docs no necesarios en runtime
+DEPLOY.md
+README.md
